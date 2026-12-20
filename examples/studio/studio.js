@@ -99,7 +99,7 @@ function render() {
   $('#tip').textContent = current === 'motion' && quiet
     ? 'Reduced motion is on. Changes apply immediately.'
     : current === 'glass' && state.theme.surface === 'flat'
-      ? 'The Theme surface is flat. Switch to Glass there to see refraction.'
+      ? 'Open Theme and set Surface to Glass to see refraction.'
       : tools[current].tip
   sync()
   updateExport(state)

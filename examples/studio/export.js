@@ -78,8 +78,8 @@ function show() {
   $('#html').setAttribute('aria-pressed', String(format === 'html'))
   $('#json').setAttribute('aria-pressed', String(format === 'json'))
   $('#note').textContent = format === 'html'
-    ? 'Place the build’s lib/ folder beside the HTML file.'
-    : 'Includes the settings from all four tools.'
+    ? 'Copy dist/lib next to your HTML file as lib/.'
+    : 'This JSON includes settings for all four tools.'
   $('code').textContent = content[format]
   $('#save').download = 'vitra.' + format
   $('#save').href = 'data:' + (format === 'html' ? 'text/html' : 'application/json') +

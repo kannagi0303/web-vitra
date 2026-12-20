@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Vitra · Examples</title>
+    <title>Web Vitra · Examples</title>
     <style>
       body {
         margin: 0;
@@ -71,14 +71,14 @@
       </header>
       <h1>Explore Web Vitra</h1>
       <nav aria-label="Examples">
-        <a href="./studio/"><b>Studio</b><span>Adjust glass, light, motion and themes. Copy the code for your own page.</span></a>
-        <a href="./workspace.html"><b>Workspace</b><span>Work with panels, tabs, a movable window and keyboard shortcuts.</span></a>
-        <a href="./site/"><b>Website</b><span>Use translucent surfaces, pointer light and a theme switch on a full page.</span></a>
-        <a href="./form.html"><b>Form controls</b><span>Build a theme preset and inspect its form data as JSON.</span></a>
-        <a href="./button.html"><b>One button</b><span>Start with the smallest import and a single custom element.</span></a>
-        <a href="./studio/#motion"><b>Transitions</b><span>Compare nine effects, change the timing and replay the transition.</span></a>
+        <a href="./studio/"><b>Studio</b><span>Adjust the glass and lighting. Copy the HTML or JSON.</span></a>
+        <a href="./workspace.html"><b>Fieldwork</b><span>Add a task. Move or resize the editor, then minimize it and reopen your draft.</span></a>
+        <a href="./site/"><b>Tidepool</b><span>Pick a landscape. Copy a color or download the palette as CSS.</span></a>
+        <a href="./form.html"><b>Theme preset</b><span>Create a preset and view its JSON. Try starting and canceling a task.</span></a>
+        <a href="./button.html"><b>Buttons</b><span>See how one import adds Save and Cancel buttons.</span></a>
+        <a href="./studio/#motion"><b>Transitions</b><span>Compare nine effects. Change the speed and play the transition again.</span></a>
       </nav>
-      <div class="compare"><h3>Local themes</h3><button id="switch" type="button">Switch both themes</button></div>
+      <div class="compare" id="themes"><h3>Two themes</h3><button id="switch" type="button">Switch both themes</button></div>
       <section>
         <vi-theme mode="dark" surface="glass" accent="#0b8680">
           <vi-window>

@@ -9,11 +9,23 @@
   <a href="https://kannagi0303.github.io/web-vitra/examples/">Examples</a>
 </p>
 
-Web Vitra is a collection of Lit 3 custom elements and browser effects. It runs in a regular HTML page.
+Web Vitra is a Web Components library built with Lit 3. Add glass effects, dynamic lighting, and smooth transitions to any HTML page.
 
-## Run the examples
+## Try the examples
 
-Run these commands from the root of the `web-vitra` repository. Use a Node.js version supported by the installed Vite release.
+| Live demo | What to try | Source |
+| --- | --- | --- |
+| [Studio](https://kannagi0303.github.io/web-vitra/examples/studio/) | Adjust the glass and lighting. Copy the HTML or JSON. | [Studio files](../examples/studio/) |
+| [Transitions](https://kannagi0303.github.io/web-vitra/examples/studio/#motion) | Compare nine effects and change the playback speed. | [Motion settings](../examples/studio/settings.js) |
+| [Fieldwork](https://kannagi0303.github.io/web-vitra/examples/workspace.html) | Add a task. Minimize the editor and reopen your draft. | [Workspace](../examples/workspace.html) |
+| [Tidepool](https://kannagi0303.github.io/web-vitra/examples/site/) | Pick a landscape. Copy a color or download the palette as CSS. | [Site files](../examples/site/) |
+| [Theme preset](https://kannagi0303.github.io/web-vitra/examples/form.html) | Create a preset, view its JSON, or cancel a task. | [Form](../examples/form.html) |
+| [Two themes](https://kannagi0303.github.io/web-vitra/examples/#themes) | Change one panel or switch both themes at once. | [Theme panels](../examples/index.html) |
+| [Buttons](https://kannagi0303.github.io/web-vitra/examples/button.html) | See how one import adds Save and Cancel buttons. | [Buttons](../examples/button.html) |
+
+## Run locally
+
+Use Node.js 24, the version we use to build the demo. Run these commands in the project folder.
 
 ```sh
 npm ci
@@ -21,22 +33,15 @@ npm run build
 npm run preview -- --host 127.0.0.1
 ```
 
-Open the address printed by Vite. The desktop is at `/`. Open **About → Examples** or go to `/examples/`.
+Open the URL that Vite prints. Select **About → Examples** on the desktop or go to `/examples/`.
 
-| Example | What to try |
-| --- | --- |
-| [Studio](../examples/studio/index.html) | Move the glass panel, tune a light, play a transition and export HTML or JSON. |
-| [Fieldwork](../examples/workspace.html) | Add a task, resize the editor, minimize a draft and resume editing. |
-| [Tidepool](../examples/site/index.html) | Switch illustrated palettes, change the theme and export CSS variables. |
-| [Theme preset](../examples/form.html) | Try validation, form reset, JSON output and a cancelable task. |
-| [Two themes](../examples/index.html) | Change one panel independently or run two different transitions at the same time. |
-| [Single button](../examples/button.html) | Import just the button and its dependencies. |
-
-`npm run dev` serves the source desktop and the examples. The examples use the built library. Run `npm run build:lib` again after editing a component. A full build also copies the static examples into `dist/examples` with relative URLs.
+For development, run `npm run dev` after the first build. The desktop loads the source files. The examples use `dist/lib`, so run `npm run build:lib` after you edit a component. Run `npm run build` to update the full site in `dist/`.
 
 ## Use it in a plain HTML page
 
-Copy the entire `dist/lib` directory next to this HTML file and serve both over HTTP. The directory includes shared modules, type declarations and license notices. Loading an entry registers its custom elements. No desktop styles or global theme setup are required.
+Save the code below as `index.html`. Copy the whole `dist/lib` folder next to it as `lib/`. Serve both over HTTP. Click **Switch theme** to see the glass wave.
+
+The import below registers all Web Vitra elements. You can use them without the desktop styles or a global theme.
 
 ```html
 <!doctype html>
@@ -64,7 +69,9 @@ Copy the entire `dist/lib` directory next to this HTML file and serve both over 
 
 ## Use a bundler
 
-The package is private and local. After building, a consuming project can reference the directory as a local dependency, for example `"web-vitra": "file:../web-vitra"` for sibling folders. Import `web-vitra` once for all elements, or pick the entries you need. Use a browser entry point in apps that also render on the server.
+Web Vitra is not published on npm. Build it locally first. If your app and `web-vitra` share a parent folder, run `npm install ../web-vitra` in your app.
+
+Import `web-vitra` to register all elements, or import only the modules you need. If your app uses server-side rendering, load these modules in the browser.
 
 ```js
 import 'web-vitra/theme'
@@ -75,31 +82,64 @@ import { transition } from 'web-vitra/motion'
 | Entry under `web-vitra/` | Contents |
 | --- | --- |
 | `theme` | Theme scope and tokens |
-| `controls`, `components` | All controls. Components also includes the window. |
+| `controls`, `components` | Both include all controls. `components` also includes the window. |
 | `button`, `buttons`, `icon`, `spinner`, `toggle` | Base button, icon and round buttons, icons, spinner and toggle |
 | `choice`, `options`, `fields`, `range` | Checkbox and radio, select and segments, text inputs, slider, progress and color |
 | `layout`, `containers`, `tabs`, `popover`, `feedback` | All layout elements or the individual groups |
 | `glass`, `lens`, `aura`, `motion`, `window` | Glass surfaces, lenses, pointer light, transitions and windows |
 
-Use `npm run size` after a full build to measure the static imports of each entry. Each shared module counts once per entry. Gzip sizes assume separate compressed HTTP responses.
+After a full build, run `npm run size` to check the size of each entry and its static imports. The report counts shared modules once per entry and measures gzip size per file.
 
 ## Theme scopes
 
-`vi-theme` accepts `mode="auto|light|dark"`, `surface="glass|flat"`, an `accent` CSS color, a positive `scale` multiplier and `motion="auto|reduce"`. Defaults are automatic color and motion preferences, glass, blue and scale 1. Set the same names as JavaScript properties. Inherit a theme through slots and open shadow roots, or nest another theme to define a separate palette.
+Wrap components in `<vi-theme>` to give them a shared theme. It works through slots and open shadow roots. Nest another `<vi-theme>` to style one section separately.
 
-Use `--vi-accent`, `--vi-ink`, `--vi-soft`, `--vi-base`, `--vi-panel`, `--vi-line` and `--vi-tile` for your own content. Set `--vi-font`, `--vi-ui-text`, `--vi-action-h`, `--vi-control-r`, `--vi-caption-h` and `--vi-frame-r` at the theme boundary to adjust sizing. Style individual parts with selectors such as `vi-button::part(button)`. A local `motion="reduce"` or OS setting skips motion.
+Use the same names for HTML attributes and JavaScript properties.
+
+| Setting | Values | Default |
+| --- | --- | --- |
+| `mode` | `auto`, `light`, `dark` | `auto` |
+| `surface` | `glass`, `flat` | `glass` |
+| `accent` | Any CSS color | Blue |
+| `scale` | Any positive number | `1` |
+| `motion` | `auto`, `reduce` | `auto` |
+
+- Use `--vi-accent`, `--vi-ink`, `--vi-soft`, `--vi-base`, `--vi-panel`, `--vi-line` and `--vi-tile` for your own content.
+- Set `--vi-font`, `--vi-ui-text`, `--vi-action-h`, `--vi-control-r`, `--vi-caption-h` and `--vi-frame-r` at the theme boundary to adjust sizing.
+- Style individual parts with selectors such as `vi-button::part(button)`.
+- Set `motion="reduce"` to skip animations. Web Vitra also respects the system setting for reduced motion.
 
 ## API guides
 
-- [Forms, actions and framework examples](controls.md) includes [React](../examples/react/App.jsx) and [Vue](../examples/vue/App.vue).
+- [Forms and actions](controls.md) with examples for [React](../examples/react/App.jsx) and [Vue](../examples/vue/App.vue).
 - [Layout, overlays and windows](layout.md) covers slots, keyboard controls, sizing and lifecycle events.
 - [Glass, lenses and Aura](glass-aura.md) covers material presets, optical parameters and pointer lighting.
 - [Motion](motion.md) describes regions, layer order, snapshot limits and cancellation.
 
 ## Browser requirements
 
-Use a modern browser with custom elements, Shadow DOM, constructable style sheets, CSS `light-dark()` and `color-mix()`, ResizeObserver, Pointer Events and Web Animations. Form integration uses ElementInternals. Overlays use native dialog and popover support. On browsers without popovers, fixed overlays may clip inside a transformed or filtered ancestor.
+Use a browser that supports these features.
 
-Glass uses CSS backdrop filtering and local SVG displacement maps. Some engines accept the filter syntax without drawing the distortion. Check this on your target devices. CSS blur, fill and edges provide a simpler surface when displacement is unavailable. Keep optical surfaces close to their displayed size. A large magnified lens needs a new pixel map when its shape or zoom changes.
+- **Components** use custom elements, Shadow DOM, and constructable style sheets.
+- **Themes** use CSS `light-dark()` and `color-mix()`.
+- **Interaction and motion** use `ResizeObserver`, Pointer Events, and Web Animations.
+- **Forms** use `ElementInternals`.
+- **Overlays** use native dialogs and popovers. Without popover support, a parent with a CSS transform or filter can clip a fixed overlay.
 
-For a desktop scene, drag a title bar, resize an edge, or click the active launcher to minimize. Use T for theme, G for surface, L for the lens inspector, R for replay and Escape to dismiss or minimize. The shortcuts belong to the example app.
+Glass uses CSS backdrop filters and local SVG displacement maps. Some browsers accept the filters but skip the distortion. You still see the blur, fill, and edges. Check the effect on your target devices.
+
+Keep glass surfaces close to their display size. A large lens needs a new pixel map each time you change its shape or zoom.
+
+## Desktop shortcuts
+
+Drag a window by its title bar. Drag an edge to resize it. Click the active app icon to minimize the window.
+
+These shortcuts apply only to the desktop demo.
+
+| Key | Action |
+| --- | --- |
+| `T` | Switch between light and dark themes |
+| `G` | Switch between glass and flat surfaces |
+| `L` | Open the lens inspector |
+| `R` | Replay the animation |
+| `Esc` | Dismiss the overlay or minimize the window |

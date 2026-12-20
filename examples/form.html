@@ -132,7 +132,7 @@
               <h2 id="title">Untitled preset</h2>
               <vi-icon name="star" id="badge" label="Featured"></vi-icon>
             </div>
-            <p id="description">Run the sample task to see button states.</p>
+            <p id="description">Select Start to run a task. Select Cancel to stop it.</p>
             <vi-progress value="0" id="progress" label="Sample task"></vi-progress>
             <footer>
               <vi-button id="run" primary>Start</vi-button>
@@ -143,7 +143,7 @@
         </section>
         <section class="result">
           <h2>Preset JSON</h2>
-          <pre id="result" aria-live="polite">Enter a name and generate the preset. Your data stays in this browser.</pre>
+          <pre id="result" aria-live="polite">Enter a name and select Generate JSON. Your data stays in this browser.</pre>
         </section>
       </div>
     </main>
@@ -168,7 +168,7 @@
       preview.style.borderRadius = data.radius + 'px'
       byId('percent').value = data.scale + '%'
       byId('title').textContent = data.title || 'Untitled preset'
-      byId('description').textContent = data.notes || 'Run the sample task to see button states.'
+      byId('description').textContent = data.notes || 'Select Start to run a task. Select Cancel to stop it.'
       byId('badge').hidden = !data.badge
     }
     byId('mode').onclick = () => {

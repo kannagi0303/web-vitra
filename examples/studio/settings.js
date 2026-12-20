@@ -13,7 +13,7 @@ export function material(name) {
 export const tools = {
   glass: {
     title: 'Glass',
-    tip: 'Drag the card by its title to see the ribbons bend along the edge.',
+    tip: 'Drag the title bar. Watch the ribbons bend at the edges of the card.',
     defaults: {
       ...material('panel'), refraction: .8, thickness: 12, radius: 24, zoom: 1,
       bezel: 12, shine: .45, stroke: 1, shadow: 6, angle: 225, tint: 0, ambient: .1,
@@ -40,7 +40,7 @@ export const tools = {
   },
   aura: {
     title: 'Aura',
-    tip: 'Move the pointer near the card, its switch or the buttons to see the rim light.',
+    tip: 'Move the pointer near the card, switch, or buttons to light up their edges.',
     defaults: { disabled: false, color: '#85e8f8', intensity: 1, reach: 120, falloff: .5, smoothing: 18, response: 90 },
     fields: [
       toggle('disabled', 'Disable light'),
@@ -54,7 +54,7 @@ export const tools = {
   },
   motion: {
     title: 'Motion',
-    tip: 'Play a theme transition in the scene or replay the card entrance.',
+    tip: 'Switch themes with an effect, or replay the animation that brings the card into view.',
     defaults: { effect: 'glass-wave', playback: 'cascade', direction: 'left', speed: 1,
       organic: true, layerInterval: 145, opening: 'light-trail' },
     fields: [
@@ -71,7 +71,7 @@ export const tools = {
   },
   theme: {
     title: 'Theme',
-    tip: 'The preview has its own theme. Try the controls on the card at different scales.',
+    tip: 'Change the scale to resize the controls. Only the preview changes.',
     defaults: { mode: 'dark', surface: 'glass', accent: '#496bea', scale: 1.1, motion: 'auto' },
     fields: [
       choice('mode', 'Color scheme', ['auto', 'light', 'dark'], 'segmented'),
