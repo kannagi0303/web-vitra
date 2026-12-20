@@ -13,6 +13,7 @@ const swatches = byId('swatches')
 const scenes = byId('scenes')
 let selection = 0
 let sequence = 0
+let motion
 
 // Draw a small signed edition of the same landscape for the collection and hero.
 // Each SVG has its own gradients so overlapping scenes can transition independently.
@@ -124,7 +125,8 @@ function show(index) {
 
 function select(index) {
   if (index === selection) return
-  transition(view, {
+  motion?.cancel()
+  motion = transition(view, {
     effect: 'glass-wave', playback: 'cascade', layerInterval: 100,
     update: () => show(index),
   })
@@ -146,7 +148,9 @@ byId('next').onclick = () => select((selection + 1) % palettes.length)
 
 byId('mode').onclick = event => {
   const button = event.currentTarget
-  transition(view, {
+  // The header, landscape and collection all change with the page theme.
+  motion?.cancel()
+  motion = transition(document.body, {
     effect: 'radial-reveal', origin: button,
     update() {
       site.mode = site.mode === 'dark' ? 'light' : 'dark'

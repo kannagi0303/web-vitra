@@ -105,7 +105,8 @@ main {
   padding: 0 1.55em 1.6em;
   text-shadow: 0 1px 5px light-dark(#fff6, #03203a80);
 }
-.move { display: block; padding-top: 1.4em; cursor: grab; touch-action: none; user-select: none }
+/* Keep the heading margin inside the grip when the snapshot pins its height. */
+.move { display: flow-root; padding-top: 1.4em; cursor: grab; touch-action: none; user-select: none }
 .move:active { cursor: grabbing }
 .move svg { width: 17px; height: 17px }
 #name { font-size: 2.35em; line-height: 1.25; letter-spacing: -.045em; margin: .13em 0 .5em }

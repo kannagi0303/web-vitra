@@ -207,6 +207,10 @@ export function playReveal(options: Reveal): MotionHandle {
   const { end, update } = buildOverlay(options, edge, id)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const scene = options.capture(edge)
+  // The mask uses black and white as coverage values. Browser auto-darkening
+  // can otherwise turn a black cutout white, leaving just the moving outline.
+  // Set this after capture, which installs the scoped SVG's positioning styles.
+  edge.style.colorScheme = 'only light'
   let frame = 0
   let elapsed = 0
   let rate = 1

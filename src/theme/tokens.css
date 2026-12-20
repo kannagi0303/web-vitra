@@ -1,7 +1,9 @@
 /* Shared by the vi-theme shadow root and opt-in light DOM theme regions. */
 :host,
 [data-vi-theme] {
-  color-scheme: light dark;
+  /* Respect the chosen palette even when a browser auto-darkens web content.
+     Auto still follows the user's preferred scheme. */
+  color-scheme: only light dark;
   --vi-ink: light-dark(#13263e, #f5f7ff);
   --vi-soft: light-dark(#485b73, #c1cce0);
   --vi-panel: light-dark(#f7fbffce, #101929c9);
@@ -42,13 +44,13 @@
 
 :host([mode='dark']),
 [data-vi-theme='dark'] {
-  color-scheme: dark;
+  color-scheme: only dark;
 }
 
 :host([mode='light']),
 [data-vi-theme='light'],
 [data-vi-theme].day {
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 :host([surface='flat']),
