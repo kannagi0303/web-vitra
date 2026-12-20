@@ -1,4 +1,13 @@
-# Web Vitra
+<h1 align="center">
+  <img src="./vitra.svg" alt="" width="88" height="64"><br>
+  Web Vitra
+</h1>
+
+<p align="center">
+  <strong><a href="https://kannagi0303.github.io/web-vitra/">Live demo</a></strong>
+  &nbsp;·&nbsp;
+  <a href="https://kannagi0303.github.io/web-vitra/examples/">Examples</a>
+</p>
 
 Web Vitra is a collection of Lit 3 custom elements and browser effects. It runs in a regular HTML page.
 
