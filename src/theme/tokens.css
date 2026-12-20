@@ -1,0 +1,74 @@
+/* Shared by the vi-theme shadow root and opt-in light DOM theme regions. */
+:host,
+[data-vi-theme] {
+  color-scheme: light dark;
+  --vi-ink: light-dark(#13263e, #f5f7ff);
+  --vi-soft: light-dark(#485b73, #c1cce0);
+  --vi-panel: light-dark(#f7fbffce, #101929c9);
+  --vi-line: light-dark(#28467829, #ffffff29);
+  --vi-tile: light-dark(#fff8, #ffffff10);
+  --vi-edge: light-dark(#ffffffed, #ffffff45);
+  --vi-base: light-dark(#deebff, #070f20);
+  --_vi-accent: #3477eb;
+  --vi-accent: var(--_vi-accent);
+
+  --_vi-scale: 1;
+  --vi-scale: var(--_vi-scale);
+  --vi-font: 'Segoe UI', sans-serif;
+  --vi-ui-text: calc(13px * var(--vi-scale));
+  --vi-gap: calc(5px * var(--vi-scale));
+  --vi-action-h: calc(25px * var(--vi-scale));
+  --vi-action-pad: calc(8px * var(--vi-scale));
+  --vi-caption-h: calc(36px * var(--vi-scale));
+  --vi-control-r: calc(6px * var(--vi-scale));
+  --vi-frame-r: calc(13px * var(--vi-scale));
+  --vi-hair: 0.85px;
+
+  --vi-pane: var(--vi-base);
+  --vi-density: 65%;
+  --vi-frost: 3px;
+  --vi-sat: 125%;
+  --vi-duration: var(--_vi-reduced-duration, 360ms);
+  --vi-easing: ease;
+
+  /* A glass region inside a flat region gets the component's own local paint. */
+  --vi-button-bg: initial;
+  --vi-button-shadow: initial;
+  --vi-button-sheen: initial;
+  --vi-window-bg: initial;
+  --vi-window-filter: initial;
+  --vi-window-shadow: initial;
+}
+
+:host([mode='dark']),
+[data-vi-theme='dark'] {
+  color-scheme: dark;
+}
+
+:host([mode='light']),
+[data-vi-theme='light'],
+[data-vi-theme].day {
+  color-scheme: light;
+}
+
+:host([surface='flat']),
+[data-vi-theme].flat {
+  --vi-edge: transparent;
+  --vi-button-bg: color-mix(in srgb, var(--vi-ink) 10%, var(--vi-base));
+  --vi-button-sheen: none;
+  --vi-button-shadow: none;
+  --vi-window-bg: var(--vi-base);
+  --vi-window-filter: none;
+  --vi-window-shadow: none;
+}
+
+:host([motion='reduce']) {
+  --_vi-reduced-duration: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host,
+  [data-vi-theme] {
+    --_vi-reduced-duration: 0ms;
+  }
+}

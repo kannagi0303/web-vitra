@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fieldwork · Vitra</title>
+    <link rel="stylesheet" href="./workspace.css">
+    <script type="module" src="./workspace.js"></script>
+  </head>
+  <body>
+    <vi-theme mode="light" accent="#12766e" scale="1.1">
+      <vi-aura color="#56bfab" reach="130">
+        <header>
+          <strong>
+            <svg aria-hidden="true" viewBox="0 0 36 34">
+              <path d="M2 22 14 3l6 9 4-5 10 15" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M1 26q9-5 17 0t17 0" fill="none" stroke="currentColor" stroke-width="3"/>
+            </svg>
+            Fieldwork
+          </strong>
+          <a href="./index.html">Vitra examples</a>
+          <vi-popover>
+            <vi-icon-button slot="trigger" label="Display settings" icon="settings"></vi-icon-button>
+            <section class="options">
+              <strong>Display</strong>
+              <div>Dark mode <vi-toggle id="mode" label="Dark mode"></vi-toggle></div>
+              <div>Show notes <vi-toggle id="notes" label="Show notes" checked></vi-toggle></div>
+              <div>Pointer light <vi-toggle id="lamp" label="Pointer light" checked></vi-toggle></div>
+            </section>
+          </vi-popover>
+        </header>
+
+        <main>
+          <vi-panel class="summary">
+            <svg aria-hidden="true" viewBox="0 0 300 195" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="sky" x2="0" y2="1">
+                  <stop stop-color="#76b9c1"/><stop offset="1" stop-color="#fed9af"/>
+                </linearGradient>
+                <linearGradient id="water" x2="0" y2="1">
+                  <stop stop-color="#b1d7cb"/><stop offset="1" stop-color="#70ada6"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#sky)" d="M0 0h300v195H0z"/>
+              <circle fill="#fff1c6" cx="187" cy="87" r="38"/>
+              <path fill="none" stroke="#fff4ce88" d="M134 79a54 54 0 0 1 107-1M112 90a75 75 0 0 1 150 1"/>
+              <path fill="#81a6a3" d="M0 83 67 36l45 58 24-14 29 23 27-6 60-46 48 30v72H0"/>
+              <path fill="#467881" d="M0 59 55 79l39 31 24-2 32 15 39-7 42-21 33-24 36 18v66H0"/>
+              <path fill="url(#water)" d="M0 123h300v72H0z"/>
+              <path fill="#285e5a" d="M0 79q48 14 93 44l36 8-129 8M300 86l-35 17-1-17-5 21-6-4-3-18-4 21-58 24 112 8"/>
+              <path fill="#133f48" d="M0 110l33 13 3-28 6 31 9 2 7-13 3 19 37 12L0 170m300-54-19 14-4-29-5 31-94 34 122 1"/>
+              <path fill="none" stroke="#fff4c988" stroke-linecap="round" stroke-width="2" d="M145 130h22m-19 6h41m-56 10h38m-76 10h44"/>
+              <path fill="#123d3d" d="M0 140q66 36 142 33t158-29v51H0z"/>
+            </svg>
+            <div class="overview">
+              <p class="kicker">Expedition</p>
+              <h1>Alpine lakes</h1>
+              <vi-progress label="Trip preparation" value="0"></vi-progress>
+              <p id="count"></p>
+              <vi-divider></vi-divider>
+              <vi-sidebar aria-label="Task lists"></vi-sidebar>
+            </div>
+          </vi-panel>
+
+          <section class="list">
+            <vi-toolbar aria-label="Task actions">
+              <h2 id="heading">All tasks</h2>
+              <vi-dropdown>
+                <vi-button slot="trigger">Sort <vi-icon name="chevron-down"></vi-icon></vi-button>
+                <vi-menu aria-label="Sort tasks">
+                  <button value="recent">Newest first</button>
+                  <button value="title">By title</button>
+                  <button value="list">By list</button>
+                </vi-menu>
+              </vi-dropdown>
+              <vi-tooltip text="Add a task to this list">
+                <vi-button primary icon="plus" id="add">New task</vi-button>
+              </vi-tooltip>
+            </vi-toolbar>
+            <vi-tabs label="Task status" value="active">
+              <vi-scroll-area label="To do" value="active" aria-label="To do"></vi-scroll-area>
+              <vi-scroll-area label="Completed" value="done" aria-label="Completed"></vi-scroll-area>
+            </vi-tabs>
+          </section>
+        </main>
+        <footer>
+          <span>Changes stay in this tab until you reload.</span>
+          <vi-button hidden id="resume">Resume editing</vi-button>
+        </footer>
+
+        <vi-window hidden title="Edit task" material="panel" effect="spring-flip"
+                   draggable resizable maximizable minimizable>
+          <form>
+            <label>Task <vi-input id="title" label="Task" required maxlength="100" placeholder="What needs doing?"></vi-input></label>
+            <label>List <vi-select id="category" label="List"></vi-select></label>
+            <label>Notes <vi-textarea id="detail" label="Notes" maxlength="600" rows="4"></vi-textarea></label>
+            <div class="buttons">
+              <vi-button id="remove">Delete</vi-button>
+              <vi-button id="cancel">Cancel</vi-button>
+              <vi-button primary type="submit">Save</vi-button>
+            </div>
+          </form>
+        </vi-window>
+
+        <vi-dialog label="Delete task?">
+          <p>This removes the task from this session.</p>
+          <vi-button slot="actions" id="keep">Keep task</vi-button>
+          <vi-button slot="actions" primary id="confirm">Delete</vi-button>
+        </vi-dialog>
+        <vi-toast duration="2200"></vi-toast>
+      </vi-aura>
+    </vi-theme>
+  </body>
+</html>

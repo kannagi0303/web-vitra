@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Web Vitra</title>
+    <link rel="stylesheet" href="./src/playground/desktop.css" />
+  </head>
+  <body data-vi-theme="dark">
+    <div class="wall"></div><div class="sunlight"></div
+    ><div class="wall" style="background:none"><svg id="art" viewBox="0 0 800 740"></svg></div>
+    <div id="halo"></div
+    ><header class="glass"
+      ><button class="brand" aria-label="About Vitra" title="About Vitra"
+        ><span class="mark"></span>Vitra <small></small></button
+      >
+      <div class="tools">
+        <select id="language" title="Language" aria-label="Language">
+          <option value="auto">Auto</option>
+          <option value="en" lang="en" translate="no">English</option>
+          <option value="zh-Hant" lang="zh-Hant" translate="no">繁體中文</option>
+          <option value="ja" lang="ja" translate="no">日本語</option>
+          <option value="ko" lang="ko" translate="no">한국어</option>
+        </select>
+        <button id="theme" title="Toggle theme · T"></button
+        ><button id="glass" title="Glass / Solid" data-icon="layers"></button
+        ><button
+          id="finish"
+          title="Window material and desktop hints"
+          aria-expanded="false"
+          aria-controls="materialsPanel"
+          ><svg viewBox="0 0 24 24">
+            <path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h3m4 0h11" />
+            <circle cx="11" cy="6" r="2" />
+            <circle cx="16" cy="12" r="2" />
+            <circle cx="8" cy="18" r="2" /></svg></button
+        ><button id="color" title="Choose accent" aria-controls="palettePanel" aria-expanded="false"
+          ><i></i></button
+        ><button id="aura" title="Aura Light" data-icon="star"></button><time></time></div
+    ></header>
+    <aside id="palettePanel" class="glass picker" hidden>
+      <h3>Accent color</h3><div class="swatches"></div>
+      <div class="custom"
+        ><label for="customColor">Custom color</label
+        ><input type="color" id="customColor" value="#3477eb" /><button id="applyColor">Apply</button></div
+      >
+    </aside>
+    <aside id="materialsPanel" class="glass picker" hidden>
+      <h3>Window material</h3>
+      <select id="materialList" aria-label="Window material"></select>
+      <div id="adjustments"></div>
+      <div class="custom"><button id="resetMaterial">Reset</button><small>Applies to all apps</small></div>
+      <label><input id="hints" type="checkbox" checked /> Show desktop hints</label>
+    </aside>
+    <aside id="inspector" class="glass" hidden aria-label="Lens Inspector">
+      <div class="handle"
+        ><span>Lens Inspector</span><button id="addOptic" title="New lens">+ New</button
+        ><button id="hideOptics" aria-label="Hide inspector" data-icon="close"></button
+      ></div>
+      <div class="scrollArea">
+        <div class="strip"
+          ><select id="opticList" aria-label="Active lens"></select
+          ><button id="pinOptic">Freeze</button><button id="removeOptic">Remove</button></div
+        >
+        <div class="strip"
+          ><select id="shape" aria-label="Lens shape"
+            ><option>Rounded</option
+            ><option>Circle</option
+            ><option>Capsule</option></select
+          ><button id="magnify">Magnifier</button></div
+        >
+        <small id="opticHint"></small>
+        <div id="opticKnobs"></div>
+        <details open
+          ><summary>Proximity light · All glass</summary>
+          <div class="strip" style="margin-top:10px"
+            ><button id="lightPower" aria-pressed="true">Light on</button
+            ><label>Color <input type="color" id="lightHue" value="#ffffff" /></label
+            ><button id="lightReset">Reset</button></div
+          >
+          <div class="knobs" id="lightKnobs"></div>
+        </details>
+        <div class="strip"
+          ><button id="chart">Optical chart</button><button id="restoreOptic">Reset lens</button></div
+        >
+        <small>Drag a lens anywhere. Double-click to edit. Press L to show or hide this panel.</small>
+      </div>
+    </aside>
+    <button id="lensDock" class="glass" hidden>Lens Inspector</button>
+    <canvas id="rimLight" aria-hidden="true"></canvas>
+    <section id="welcome"
+      ><div class="intro"
+        ><h1>Vitra</h1><p>Glass, light and motion for the web.</p
+        ><small>Open an app to start exploring.</small></div
+      ></section
+    >
+    <nav aria-label="Apps"></nav>
+    <div id="hint" role="status" aria-atomic="true"></div>
+    <div class="lab glass" role="group" aria-label="Motion controls">
+      <div class="lab-row">
+        <div class="lab-group">
+          <label for="modeFx">Transition</label
+          ><select id="modeFx" aria-label="Transition">
+            <option selected>Glass Wave</option
+            ><option>Liquid Morph</option
+            ><option>Organic Dissolve</option>
+            <option>Radial Reveal</option
+            ><option>Light Sweep</option
+            ><option>Ink Spread</option>
+            <option>Pixel Dissolve</option
+            ><option>Aurora</option
+            ><option>Soft Fade</option></select
+          > </div
+        ><div class="lab-group">
+          <label for="playback">Playback</label
+          ><select id="playback" aria-label="Playback">
+            <option>Full Screen</option
+            ><option>Simultaneous</option
+            ><option selected>Cascade</option
+            ><option>Ripple</option></select
+          >
+        </div></div
+      >
+      <div class="lab-row">
+        <div class="lab-group">
+          <label for="openFx">Open</label
+          ><select id="openFx" aria-label="Opening animation"
+            ><option>Light Trail</option
+            ><option>Spring Flip</option></select
+          >
+          <button id="replay" data-icon="replay" title="Replay opening · R"></button>
+        </div>
+        <div class="lab-actions">
+          <button id="switcher" title="Light / Dark · T">Theme</button>
+          <button id="surfaceSwitch" title="Flat / Glass · G">Surface</button>
+          <button
+            id="organic"
+            class="active"
+            aria-pressed="true"
+            title="Vary the wave, timing and light on every switch"
+            >Organic</button
+          >
+          <button id="slow" aria-pressed="false">Slow ×¼</button>
+        </div></div
+      >
+    </div>
+    <div hidden class="glass" id="status" role="status"></div
+    ><footer><span>© 2026 Kannagi · MIT License</span><span>Web Vitra · Web Components</span></footer>
+    <script type="module" src="./src/playground/main.ts"></script>
+  </body>
+</html>

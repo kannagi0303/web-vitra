@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidepool · Landscape palettes</title>
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <vi-theme id="site" mode="dark" accent="#88e1c9">
+    <header class="shell">
+      <a class="brand" href="#site">
+        <svg viewBox="0 0 44 38" aria-hidden="true" fill="none" stroke-width="4" stroke-linecap="round">
+          <path stroke="#6ed1bd" d="M3 18Q22 -12 41 18"/>
+          <path stroke="#549ebb" d="M3 26Q11 12 23 23T41 21"/>
+          <path stroke="#b69ae7" d="M5 33Q11 23 21 30T39 31"/>
+        </svg>
+        Tidepool
+      </a>
+      <nav aria-label="Main">
+        <a href="#collection">Collection</a>
+        <button id="mode" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            <path id="moon" d="M21 14a9 9 0 1 1-11-11 8 8 0 0 0 11 11Z"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <vi-aura id="view" color="#b9f9ff" intensity="0.85" reach="145">
+        <div id="art" aria-hidden="true" data-vi-layer="background"></div>
+        <div class="shell featured">
+          <section aria-labelledby="intro">
+            <div class="eyebrow">Landscape palettes</div>
+            <h1 id="intro">Nature in<br><em>five shades.</em></h1>
+            <p>Choose a landscape. Copy a single color or download the palette as CSS variables.</p>
+            <vi-button id="download" primary>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+              Download CSS
+            </vi-button>
+          </section>
+          <vi-glass id="palette" material="panel" radius="24" blur="6" density="71" thickness="11" bezel="14"
+              data-vi-layer="window" role="region" aria-label="Selected palette">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow" id="count"></div>
+                <h2 id="title" aria-live="polite"></h2>
+              </div>
+              <div class="pager">
+                <button type="button" id="prev" aria-label="Previous palette">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                </button>
+                <button type="button" id="next" aria-label="Next palette">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="swatches"></div>
+            <div id="result" role="status">Select a swatch to copy its hex code.</div>
+          </vi-glass>
+        </div>
+      </vi-aura>
+      <section class="shell" id="collection" aria-labelledby="heading">
+        <h2 id="heading">The collection</h2>
+        <div id="scenes"></div>
+      </section>
+    </main>
+    <footer class="shell">
+      <span>Tidepool · A Web Vitra example</span>
+      <a href="../index.html">All examples ↗</a>
+    </footer>
+  </vi-theme>
+</body>
+</html>

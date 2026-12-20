@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vitra · Examples</title>
+    <style>
+      body {
+        margin: 0;
+        font: 15px/1.5 'Segoe UI', sans-serif;
+        color: #19243c;
+        background: radial-gradient(ellipse at 60% -25%, #d0e9ff, transparent 65%), #f6f8fc;
+      }
+      main { width: min(970px, 91vw); margin: 32px auto 64px; }
+      header, .logo, nav a, header a { display: flex; align-items: center }
+      header { justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid #18223a20; }
+      .logo { gap: 10px; font-weight: 700; font-size: 21px; letter-spacing: -.04em; }
+      .logo span { font-weight: 400; color: #596983; font-size: 15px; letter-spacing: 0; }
+      header a { color: #315797; font-size: 14px; }
+      nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(272px, 100%), 1fr)); gap: 14px; }
+      nav a {
+        display: grid; grid-template-columns: 1fr auto; gap: 6px; align-content: start;
+        padding: 22px; border: 1px solid #1729641a; border-radius: 18px; text-decoration: none;
+        color: #1a2e4a; background: #ffffffde; box-shadow: 0 3px 8px #27445906;
+        transition: border-color .2s, box-shadow .2s;
+      }
+      nav a:hover { border-color: #397cdd; box-shadow: 0 6px 30px #183d7114; }
+      nav a::after { content: '↗'; grid-area: 1/2; color: #6785b0; }
+      nav b { letter-spacing: -.02em; font-size: 17px; }
+      nav span { grid-column: 1/-1; color: #4b5c77; font-size: 14px }
+      nav a:first-child {
+        background: repeating-linear-gradient(122deg, #ffffff00 0 10px, #ffffff0d 10px 20px),
+          radial-gradient(ellipse at 107% 10%, #4051a0, transparent 78%), #101d39;
+        color: white;
+      }
+      nav a:first-child span, nav a:first-child::after { color: #c0d4ff; }
+      h3 { margin: 36px 0 14px; font-size: 21px; letter-spacing: -.03em }
+      .compare { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap }
+      .compare button { font: inherit; border: none; color: #315797; background: transparent; text-decoration: underline;
+                        cursor: pointer; padding: 6px 0; margin-bottom: 12px }
+      h1 { font-size: clamp(30px, 4.5vw, 46px); letter-spacing: -.045em; margin: 32px 0 24px; }
+      section { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 18px; }
+      vi-theme {
+        display: block;
+        padding: 36px 22px;
+        border-radius: 22px;
+        background: linear-gradient(122deg, transparent 28%, #43d3bf66 28% 40%, #70aaff80 40% 52%,
+          #9979ff80 52% 64%, #ed82af80 64% 76%, transparent 76%), var(--vi-base);
+      }
+      vi-window { padding: 20px; gap: 18px; }
+      h2 { font-size: 1.35em; margin: 0; }
+      label, footer { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+      footer { padding-top: 16px; border-top: 1px solid var(--vi-line); }
+      select { font: inherit; color: inherit; background: var(--vi-base); border: 1px solid var(--vi-line); border-radius: 6px; padding: 4px; }
+
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="logo">
+          <svg viewBox="0 0 42 32" width="36" height="28" aria-hidden="true">
+            <g stroke-width="6" stroke-linecap="round">
+              <path stroke="#23c7ad" d="M4 11v9"/><path stroke="#55a6fa" d="M12 6v19"/>
+              <path stroke="#9882ff" d="M20 3v25"/><path stroke="#eb78b3" d="M28 6v19"/>
+              <path stroke="#ffa763" d="M36 11v9"/>
+            </g>
+          </svg>Vitra <span>Web Components</span>
+        </div>
+        <a href="../">Desktop ↗</a>
+      </header>
+      <h1>Explore Web Vitra</h1>
+      <nav aria-label="Examples">
+        <a href="./studio/"><b>Studio</b><span>Adjust glass, light, motion and themes. Copy the code for your own page.</span></a>
+        <a href="./workspace.html"><b>Workspace</b><span>Work with panels, tabs, a movable window and keyboard shortcuts.</span></a>
+        <a href="./site/"><b>Website</b><span>Use translucent surfaces, pointer light and a theme switch on a full page.</span></a>
+        <a href="./form.html"><b>Form controls</b><span>Build a theme preset and inspect its form data as JSON.</span></a>
+        <a href="./button.html"><b>One button</b><span>Start with the smallest import and a single custom element.</span></a>
+        <a href="./studio/#motion"><b>Transitions</b><span>Compare nine effects, change the timing and replay the transition.</span></a>
+      </nav>
+      <div class="compare"><h3>Local themes</h3><button id="switch" type="button">Switch both themes</button></div>
+      <section>
+        <vi-theme mode="dark" surface="glass" accent="#0b8680">
+          <vi-window>
+            <h2>Ocean</h2>
+            <label>Color scheme
+              <select><option value="dark">Dark</option><option value="light">Light</option><option value="auto">Auto</option></select>
+            </label>
+            <label>Glass <vi-toggle label="Ocean glass" checked></vi-toggle></label>
+            <footer>Accent <vi-button primary>Change color</vi-button></footer>
+          </vi-window>
+        </vi-theme>
+        <vi-theme mode="light" surface="flat" scale="1.15" accent="#7549c6">
+          <vi-window>
+            <h2>Iris</h2>
+            <label>Color scheme
+              <select><option value="light">Light</option><option value="dark">Dark</option><option value="auto">Auto</option></select>
+            </label>
+            <label>Glass <vi-toggle label="Iris glass"></vi-toggle></label>
+            <footer>Accent <vi-button primary>Change color</vi-button></footer>
+          </vi-window>
+        </vi-theme>
+      </section>
+
+    </main>
+    <script type="module">
+      import { transition } from '../dist/lib/index.js'
+      const switchBoth = document.querySelector('#switch')
+      switchBoth.onclick = () => {
+        for (const [i, theme] of document.querySelectorAll('vi-theme').entries()) {
+          transition(theme, {
+            effect: i ? 'aurora' : 'glass-wave',
+            direction: i ? 'right' : 'left',
+            playback: 'cascade',
+            update() {
+              theme.mode = theme.mode === 'light' ? 'dark' : 'light'
+              theme.querySelector('select').value = theme.mode
+            }
+          })
+        }
+      }
+      for (const theme of document.querySelectorAll('vi-theme')) {
+        const initial = theme.accent
+        theme.querySelector('select').onchange = event => theme.mode = event.target.value
+        theme.querySelector('vi-toggle').onchange = event => theme.surface = event.target.checked ? 'glass' : 'flat'
+        theme.querySelector('vi-button').onclick = () => theme.accent = theme.accent === initial ? '#b83979' : initial
+      }
+    </script>
+  </body>
+</html>

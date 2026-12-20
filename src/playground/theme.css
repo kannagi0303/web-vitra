@@ -1,0 +1,43 @@
+@import '../theme/tokens.css';
+
+/* The desktop and its outgoing snapshot use the same defaults as vi-theme. */
+[data-vi-theme] {
+  --ink: var(--vi-ink);
+  --soft: var(--vi-soft);
+  --base: var(--vi-base);
+  --line: var(--vi-line);
+  --tile: var(--vi-tile);
+  --edge: var(--vi-edge);
+  --panel: var(--vi-panel);
+  --a: var(--vi-accent);
+  --ms: var(--vi-duration);
+  --pane: var(--vi-pane);
+  --density: var(--vi-density);
+  --frost: var(--vi-frost);
+  --sat: var(--vi-sat);
+  --ui-text: var(--vi-ui-text);
+  --hair: var(--vi-hair);
+  --action-h: var(--vi-action-h);
+  --action-pad: var(--vi-action-pad);
+  --control-r: var(--vi-control-r);
+  --caption-h: var(--vi-caption-h);
+  --frame-r: 8px;
+}
+
+/* Resolve local material, toolbar and picker overrides at the component boundary. */
+[data-vi-theme] > :is(.app-window, .lab) {
+  --vi-ink: var(--ink);
+  --vi-soft: var(--soft);
+  --vi-tile: var(--tile);
+  --vi-line: var(--line);
+  --vi-accent: var(--a);
+  --vi-pane: var(--pane);
+  --vi-density: var(--density);
+  --vi-frost: var(--frost);
+  --vi-sat: var(--sat);
+  --vi-ui-text: var(--ui-text);
+  --vi-action-h: var(--action-h);
+  --vi-action-pad: var(--action-pad);
+  --vi-control-r: var(--control-r);
+  --vi-frame-r: var(--frame-r);
+}
